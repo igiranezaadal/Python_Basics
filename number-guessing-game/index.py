@@ -1,12 +1,15 @@
+from ast import In
 import random
 attempts=7
 
 def display_rules():
-    print('elcome to number gussing game!\n')
-    print('I have selected a number btn 1 to 10. \n')
+    print('Welcome to number gussing game!\n')
+    print('I have selected a number btn 1 to 100 \n')
     print(f'you have {attempts} to guess it.\n')
 
-def play_game(number, current_attempt=1):
+def play_game(number, current_attempt=1): # explain what is def and how it works
+# In Python, `def` is a keyword used to define a function. 
+# When you define a function using `def`, you give it a name and specify any parameters it may take.
     if current_attempt > attempts:
         print('Game Over!')
         print('The game number was: ', number)
@@ -22,6 +25,7 @@ def play_game(number, current_attempt=1):
     if guess < 1 or guess > 100:
         print("Please enter a number between 1 and 100.\n")
         return play_game(number, current_attempt)
+# testing the following codes
 
     check_guess = lambda x, y: "correct" if x == y else (
         "low" if x < y else "high"
